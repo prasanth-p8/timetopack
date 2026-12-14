@@ -33,6 +33,91 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Kaushan+Script&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<!-- Business details for Google (structured data). Keep in step with src/data.js. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://timetopack.in/#website",
+      "url": "https://timetopack.in/",
+      "name": "Time To Pack",
+      "alternateName": [
+        "TimeToPack",
+        "Time To Pack Pondicherry"
+      ],
+      "publisher": {
+        "@id": "https://timetopack.in/#business"
+      },
+      "inLanguage": "en-IN"
+    },
+    {
+      "@type": "TravelAgency",
+      "@id": "https://timetopack.in/#business",
+      "name": "Time To Pack",
+      "url": "https://timetopack.in/",
+      "logo": "https://timetopack.in/img/logo.png",
+      "image": "https://timetopack.in/og-image.jpg",
+      "description": "Pondicherry-based travel company running affordable group trips with premium experiences: stays, bike or car, mangrove boating and trip photography, plus domestic and international tours.",
+      "telephone": "+91-91504-03608",
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+91-91504-03608",
+          "contactType": "customer service",
+          "availableLanguage": [
+            "English",
+            "Tamil"
+          ]
+        },
+        {
+          "@type": "ContactPoint",
+          "telephone": "+91-63818-52867",
+          "contactType": "customer service"
+        }
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "77 Mariamman Koil Street, Gundu Salai Rd, Karamanikuppam",
+        "addressLocality": "Puducherry",
+        "postalCode": "605005",
+        "addressRegion": "Puducherry",
+        "addressCountry": "IN"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 11.9279851,
+        "longitude": 79.8077944
+      },
+      "hasMap": "https://maps.app.goo.gl/UYXfHyNgR6NX84L86",
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        "opens": "00:00",
+        "closes": "23:59"
+      },
+      "areaServed": [
+        "Puducherry",
+        "India"
+      ],
+      "priceRange": "₹₹",
+      "sameAs": [
+        "https://www.instagram.com/time_to_pack_/",
+        "https://maps.app.goo.gl/UYXfHyNgR6NX84L86"
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <div id="root"></div>

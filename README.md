@@ -183,6 +183,8 @@ To change the ID, edit `GA_ID` in `src/analytics.js`.
 
 `timetopack.in` is verified in Google Search Console (Domain property, Time To Pack Google account) with a `google-site-verification` TXT record in Netlify DNS. **Never delete that TXT record.** `public/sitemap.xml` and `public/robots.txt` tell Google what to index; update `<lastmod>` in the sitemap after big content changes.
 
+`index.html` also has a **business details block for Google** (JSON-LD structured data: site name, logo, address, phones, hours, Instagram and Maps links). If the phone, address or Instagram changes, update it there as well as in `src/data.js`. Test it at https://search.google.com/test/rich-results.
+
 ### Colours and fonts
 
 Brand colours are CSS variables at the top of `src/styles.css`: `--teal`, `--navy`, `--sun` (yellow) and `--coral`. Fonts are Poppins (headings), Nunito Sans (body) and Kaushan Script (accent line), loaded from Google Fonts in `index.html`.
