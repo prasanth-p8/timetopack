@@ -35,6 +35,7 @@ It is a single-page site built with **React 19** and **Vite 8**. It has no backe
 - Favicons for browser tabs, iPhone and Android home screens
 - **Link previews**: sharing `https://timetopack.in` on WhatsApp, Facebook, Instagram or X shows a large photo card with the title and description (see [Link preview](#link-preview-whatsapp--social-sharing))
 - Section links work directly, e.g. `yoursite.com/#packages`
+- **Visitor tracking** with Google Analytics 4 (see [Analytics](#analytics))
 
 ---
 
@@ -160,6 +161,22 @@ Edit `SERVICES`, `RENTALS` and `HOW_IT_WORKS` in `src/data.js`. Each rental card
 ### Reviews, FAQ, highlights
 
 Edit `REVIEWS`, `FAQ`, `HIGHLIGHTS` and `WHY` in `src/data.js`. Each review can have a `photo`: the reviewer's Google profile picture link (on Google Maps, right-click their photo and choose *Copy image address*, then change the ending such as `=w36-h36-…` to `=s96-c` for a sharp image). Without a `photo`, or if Google removes it, the card shows a coloured initial instead. The rating and review count (4.9 ★, 45 reviews) appear in three places; update all of them together: the first item of `HIGHLIGHTS` in `src/data.js`, the badge in `src/components/Hero.jsx`, and the score in `src/components/Reviews.jsx`.
+
+### Analytics
+
+Google Analytics 4 (Measurement ID `G-GW5S7DF1PX`, set in `src/analytics.js`) runs only on `timetopack.in`, so local testing is never counted. Add `?ga_debug=1` to any URL to test it in GA's **Admin → DebugView**.
+
+Besides page views, scrolls and outbound clicks (GA "Enhanced measurement"), the site sends these events:
+
+| Event | When |
+|---|---|
+| `whatsapp_click` | Any WhatsApp button (with the section, and the rental name for rental cards) |
+| `phone_click` | A phone number is tapped |
+| `book_package_click` | "Book this" on a package |
+| `generate_lead` | The enquiry form is sent (trip, season and group size only; never the visitor's name) |
+| `instagram_click`, `maps_click` | Instagram or Google Maps links |
+
+To change the ID, edit `GA_ID` in `src/analytics.js`.
 
 ### Colours and fonts
 

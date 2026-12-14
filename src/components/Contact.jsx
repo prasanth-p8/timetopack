@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { track } from '../analytics.js';
 import { PACKAGES, PHONES, WHATSAPP, MAPS, INSTAGRAM, ADDRESS } from '../data.js';
 
 const pad = (n) => String(n).padStart(2, '0');
@@ -25,6 +26,8 @@ export default function Contact({ season, trip, setTrip }) {
     }
     const tripText = tripLabel(trip) + (season === 'peak' ? ' (Christmas & New Year)' : '');
     const msg = `Hi Time To Pack! I'm ${name}. I'd like to book: ${tripText}. Group size: ${form.group.trim() || '?'}. Dates: ${form.from || 'flexible'} to ${form.to || 'flexible'}.`;
+    // Lead details only (never the visitor's name) go to analytics.
+    track('generate_lead', { trip: tripLabel(trip), season: season === 'peak' ? 'christmas_new_year' : 'regular', group_size: Number(form.group) || undefined });
     setResult({ url: `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}` });
   };
 
