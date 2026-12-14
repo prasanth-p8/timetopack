@@ -33,6 +33,56 @@ export const SEASON_NOTE = {
   peak: 'Christmas & New Year is peak season: festival holidays push up hotel and travel costs, so these dates are priced higher than regular days. Book early, as slots fill fast.',
 };
 
+// "Our services" section. icon: pondy | globe | plane | group (drawn in Services.jsx)
+export const SERVICES = [
+  {
+    icon: 'pondy', h: 'Pondicherry sightseeing',
+    p: 'Our home turf. Local guides who know the right beaches, timings and hidden spots.',
+    list: ['White Town & French Quarter walks', 'Beaches, Auroville & Matrimandir', 'Mangrove boating & kayaking', 'Bike or car packages, 2 or 3 days'],
+  },
+  {
+    icon: 'globe', h: 'Domestic & international tours',
+    p: 'Beyond Pondy, planned end to end with packages for every budget.',
+    list: ['Andaman: beaches & island hops', 'Kerala: backwaters & hill stations', 'Custom trips built around your dates', 'Other destinations on request'],
+  },
+  {
+    icon: 'plane', h: 'Flights, hotels & activities',
+    p: 'All the bookings handled by one team, so you know the cost before you go.',
+    list: ['Flights and transfers', 'Room stays with breakfast', 'Your vehicle for the trip', 'Boating, kayaking and evenings out'],
+  },
+  {
+    icon: 'group', h: 'Group & celebration trips',
+    p: 'Trips sized for your gang, with the extras that make them memorable.',
+    list: ['Friends, families & college groups', 'Educational trips', 'Christmas & New Year packages', 'Complimentary trip photography'],
+  },
+];
+
+// "Rentals & activities" price cards inside Our services.
+// price in ₹; from: true shows "from"; unit: optional text after the price.
+// icon: bike | car | van | camera | boat | kayak | pottery (drawn in Services.jsx)
+export const RENTALS = [
+  { icon: 'bike', t: 'Bike rental', price: 500, from: true, unit: '/ day',
+    d: 'Ride through White Town, the beaches and Auroville at your own pace. Easy pick-up and drop.' },
+  { icon: 'car', t: 'Car rental', price: 350, from: true, unit: '/ hour',
+    d: 'A comfortable car for families and small groups. Ideal for a city tour or a quick Auroville run.' },
+  { icon: 'van', t: 'Van rental', price: 5000, from: true, unit: '/ day',
+    d: 'Room for the whole gang and the luggage. Perfect for group trips, outings and airport runs.' },
+  { icon: 'camera', t: 'Photoshoot', price: 1500, unit: '/ hour',
+    d: 'Candid and group photos at Pondy\'s most colourful spots, so everyone is in the picture.' },
+  { icon: 'boat', t: 'Mangrove boating', price: 400, from: true, unit: '/ ride',
+    d: 'A calm boat ride through the green mangrove backwaters. A favourite with every group.' },
+  { icon: 'kayak', t: 'Kayaking', price: 700, from: true, unit: '/ ride',
+    d: 'Paddle the backwaters yourself. Beginner-friendly, and a fun break from sightseeing.' },
+  { icon: 'pottery', t: 'Pottery', price: 200, from: true, unit: '/ session',
+    d: 'Get your hands on the clay and shape your own piece. A relaxed, hands-on activity for all ages.' },
+];
+
+export const HOW_IT_WORKS = [
+  { b: 'Tell us your plan', p: 'Share your dates, group size and the trip you like on WhatsApp or the form.' },
+  { b: 'We sort everything', p: 'Stay, vehicle, activities and photos, confirmed with a clear all-in price.' },
+  { b: 'Just pack and go', p: 'Turn up and enjoy. A real person is a WhatsApp message away the whole trip.' },
+];
+
 export const HIGHLIGHTS = [
   { b: '4.9 ★ Google', s: 'from 44 traveller reviews' },
   { b: 'Under ₹2,999', s: 'per person on regular days in Pondy' },
