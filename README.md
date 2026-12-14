@@ -27,7 +27,8 @@ It is a single-page site built with **React 19** and **Vite 8**. It has no backe
 - Light and dark mode (follows the device setting)
 - **Animations**: page text rises in on load, sections and cards fade up as you scroll, cards and buttons lift on hover, and the header WhatsApp button pulses softly
 - Responsive from mobile to desktop, keyboard accessible, and respects reduced-motion settings (no slider autoplay or motion for visitors who turn animations off)
-- Favicons for browser tabs, iPhone and Android home screens, plus link-preview tags for WhatsApp and social media sharing
+- Favicons for browser tabs, iPhone and Android home screens
+- **Link previews**: sharing `https://timetopack.in` on WhatsApp, Facebook, Instagram or X shows a large photo card with the title and description (see [Link preview](#link-preview-whatsapp--social-sharing))
 - Section links work directly, e.g. `yoursite.com/#packages`
 
 ---
@@ -57,6 +58,7 @@ timetopack-react/
 ├── vercel.json             Vercel build settings
 ├── public/                 Copied as-is into the build
 │   ├── img/                All photos, video covers and logo.png
+│   ├── og-image.jpg        Link preview image for WhatsApp / social sharing (1200×630)
 │   ├── favicon.ico         Browser tab icon (16/32/48 px)
 │   ├── favicon-32.png
 │   ├── apple-touch-icon.png  iPhone home-screen icon
@@ -157,6 +159,27 @@ Brand colours are CSS variables at the top of `src/styles.css`: `--teal`, `--nav
 ### Favicon
 
 To change the icon, replace the files in `public/` (`favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`) with new square images of the same sizes.
+
+### Link preview (WhatsApp & social sharing)
+
+When someone shares `https://timetopack.in`, WhatsApp, Facebook, Instagram and X show a preview card. It is set by the `og:` and `twitter:` tags in `index.html`.
+
+| | |
+|---|---|
+| Image | `public/og-image.jpg`, served at `https://timetopack.in/og-image.jpg` (the beach group photo at sunset) |
+| Image size | **1200 × 630 px** JPEG, about 126 KB |
+| Title | Time To Pack \| Pack your bag. We've planned the rest. |
+| Description | Affordable trips with premium experiences: stays, vehicle, mangrove boating and photos, sorted for your group. |
+
+**To change the preview image:**
+1. Make a new photo exactly **1200 × 630 px** (landscape), saved as JPEG **under 300 KB**. Keep people and important details near the centre, because WhatsApp sometimes crops it to a square thumbnail.
+2. Replace `public/og-image.jpg` with it (same file name), then commit and push.
+
+**Rules that keep the preview working:**
+- Image addresses in the tags must be **full `https://` URLs** (`https://timetopack.in/og-image.jpg`), not short paths like `img/hero.jpg`. WhatsApp shows no image for short paths.
+- If you change the title or description, update both the `og:` and `twitter:` versions in `index.html`.
+
+**Seeing a new preview:** WhatsApp remembers previews of links it has already seen, so old chats keep the old card. To test a change, share `https://timetopack.in/?v=2` (change the number each time) in a new chat. Normal links pick up the new image within a day or so. To check how the page looks to Facebook and Instagram, paste the link into Meta's [Sharing Debugger](https://developers.facebook.com/tools/debug/) and click **Scrape Again**.
 
 ---
 
