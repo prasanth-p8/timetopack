@@ -84,7 +84,7 @@ export const HOW_IT_WORKS = [
 ];
 
 export const HIGHLIGHTS = [
-  { b: '4.9 ★ Google', s: 'from 44 traveller reviews' },
+  { b: '4.9 ★ Google', s: 'from 45 traveller reviews' },
   { b: 'Under ₹2,999', s: 'per person on regular days in Pondy' },
   { b: 'Bike or car', s: 'packages with vehicle included' },
   { b: 'Pondy to Andaman', s: 'domestic & international tours' },
@@ -122,13 +122,21 @@ export const VIDEOS = [
   { url: 'https://www.instagram.com/reel/DNlJcSQz_qb/', img: 'img/v-munnar.jpg', alt: 'Munnar jeep safari video cover', b: 'Munnar jeep safari', s: 'Off-road, tents and a campfire' },
 ];
 
+// photo: the reviewer's Google profile picture (right-click their photo on Google Maps > Copy image address).
+// Leave it out to show a coloured initial instead, like Google does.
 export const REVIEWS = [
-  { name: 'Mehnaz ks', q: 'They took care of everything we needed and made sure we were comfortable throughout the trip. The guides were very friendly, polite, and well-behaved… The best part was that the package was very budget-friendly without compromising on quality.' },
-  { name: 'Manoj Nayak', q: "We booked the 2 Days 1 Night package with Time To Pack and it was one of the best quick trips we've had. The booking process was super smooth, no confusion at all… Really good value for money." },
-  { name: 'Diya', q: 'Everything was well-organized, and the quality of service was excellent throughout the trip. Special thanks to Megha, who guided us throughout the trip, and Suriya, who arranged transportation whenever we needed it the most.' },
-  { name: 'Ajay Roy', q: 'One of the best. I would recommend it to everyone out there. Surya really understood and helped in every aspect. Friendly guy. Paramesh (who took us to explore Pondicherry) is also very understanding. Good experience.' },
-  { name: 'Saniya Davis', q: 'We had a wonderful experience… during our five-day educational trip to Pondicherry. The overall arrangements, transportation, accommodation and coordination helped make our journey comfortable and memorable.' },
-  { name: 'vani lakshmi', q: 'Our trip was very well organized and overall it was a wonderful experience. And also thank you for excellent support and for taking care of everything throughout the trip.' },
+  { name: 'Magima Ganesh', photo: 'https://lh3.googleusercontent.com/a-/ALV-UjXPlvhh5949_3KS00oBa9uyQMSVdybDM4wNSx3eRc2ceILQlN4=s96-c',
+    q: "We were a group of 9 girls, and we had an absolutely amazing time! Everything planned for us, from the boating and photoshoot to the bike rentals and itinerary, was totally worth every single penny… We'd blindly recommend this agency to anyone planning their next trip." },
+  { name: 'K. Sirisha reddy', photo: 'https://lh3.googleusercontent.com/a-/ALV-UjUm3wSvBnz2NJpokJ1jkN0T3doVRJf5M3yhhOf8eHGJ1jc9eXwXaA=s96-c',
+    q: 'The package was reasonably priced, and everything was well planned and organized… We were a group of five girls… They made sure we felt safe, comfortable, and well looked after throughout the journey.' },
+  { name: 'Mehnaz ks', photo: 'https://lh3.googleusercontent.com/a-/ALV-UjUKMTnYZz0roLiktbO0JgGIim1fm3FS6pk2NRjLHXzgSR6BeGWU=s96-c',
+    q: 'They took care of everything we needed and made sure we were comfortable throughout the trip. The guides were very friendly, polite, and well-behaved… The best part was that the package was very budget-friendly without compromising on quality.' },
+  { name: 'Shijil Joseph', photo: 'https://lh3.googleusercontent.com/a-/ALV-UjWes29Ja_66yTjZgftAcfuGG27fIP5K5nhz5vowDpPw1XuUY-s4DQ=s96-c',
+    q: 'We had a wonderful and memorable experience on our Pondicherry trip with Time To Pack! Everything was well organised, and the overall arrangements made our journey smooth and enjoyable… Highly recommended!' },
+  { name: 'saravana kumar', photo: 'https://lh3.googleusercontent.com/a-/ALV-UjVwzkxO2wgMkXra0ED_R8ruvthJ7N13egJDHJ-pc0zNWAIqLjHU=s96-c',
+    q: 'We had a wonderful 3 Days / 2 Nights family trip to Pondicherry with my wife and son! The overall trip planning, coordination, and execution were very good… Thank you for making our 3-day, 2-night family getaway memorable!' },
+  { name: 'Nachikavaruni.m', photo: 'https://lh3.googleusercontent.com/a-/ALV-UjWDwIpuL5k91azSnP1764njQ_Ej2nIc_fivlCfKaq5udLna1VNb=s96-c',
+    q: 'We had a wonderful experience with this Pondicherry trip package. The entire journey was well-organized, smooth, and comfortable from start to finish… Overall, the trip was handled excellently and was truly worth the money.' },
 ];
 
 export const WHY = [

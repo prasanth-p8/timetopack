@@ -73,7 +73,7 @@ export default function Hero() {
           </figure>
         ))}
 
-        <span className="rate"><b>4.9 ★</b> 44 Google reviews</span>
+        <span className="rate"><b>4.9 ★</b> 45 Google reviews</span>
 
         <div className="hs-ui">
           <span className="hs-cap" key={cur} aria-live="polite">{HERO_SLIDES[cur].cap}</span>

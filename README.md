@@ -15,17 +15,22 @@ It is a single-page site built with **React 19** and **Vite 8**. It has no backe
 ## Features
 
 - **Hero photo slider**: full-banner trip photos that crossfade with a slow zoom every 5 seconds, with dots, arrows, pause/play and swipe on phones (pauses on hover), plus the Google rating badge and WhatsApp call to action
+- **Our services** (header link "Our services"): what we do (Pondicherry sightseeing, domestic & international tours, flights/hotels/activities, group trips), plus:
+  - **Rentals & activities** price cards: bike (from ₹500/day), car (from ₹350/hour), van (from ₹5,000/day), photoshoot (₹1,500/hour), mangrove boating (from ₹400/ride), kayaking (from ₹700/ride), pottery (from ₹200/session), each with a short description and a "Book on WhatsApp" button that opens a ready-typed message
+  - an animated **How it works** strip (Tell us your plan → We sort everything → Just pack and go)
 - **Packages** shown as luggage-tag cards, with:
   - a filter: All / Pondicherry / Tours
   - a season switch: Regular days / Christmas & New Year (peak prices, ribbon and extras)
   - a "Book this" button that pre-selects the trip in the enquiry form
 - **Experiences**: mangrove boating, kayaking, Auroville, White Town walks, photography
 - **Photo gallery** and **Instagram reels** carousels (arrow buttons, swipe or keyboard ←/→)
-- **Google reviews** (4.9 ★, 44 reviews) with a link to all reviews
+- **Google reviews** (4.9 ★, 45 reviews): six 5-star reviews shown with each reviewer's real Google profile photo for trust, plus a link to all reviews
 - **Why Time To Pack**, **FAQ** (expandable) and **Contact** with phone numbers, address and map link
 - **WhatsApp enquiry form**: builds a ready-to-send message with name, trip, season, group size and dates
-- Light and dark mode (follows the device setting)
-- **Animations**: page text rises in on load, sections and cards fade up as you scroll, cards and buttons lift on hover, and the header WhatsApp button pulses softly
+- **Mobile menu**: a ☰ button on phones opens the header links (closes on tap, Escape or tapping outside)
+- **Always light colours**: the site keeps its light cream theme even when the visitor's device is in dark mode (`data-theme="light"` on `<html>` in `index.html`; remove it to follow the device setting again)
+- **Readable text**: all text meets WCAG AA contrast
+- **Animations**: page text rises in on load, sections and cards fade up as you scroll (text already on screen never fades out, and nothing is left hidden after fast scrolling or jump links), cards and buttons lift on hover, and the header WhatsApp button pulses softly
 - Responsive from mobile to desktop, keyboard accessible, and respects reduced-motion settings (no slider autoplay or motion for visitors who turn animations off)
 - Favicons for browser tabs, iPhone and Android home screens
 - **Link previews**: sharing `https://timetopack.in` on WhatsApp, Facebook, Instagram or X shows a large photo card with the title and description (see [Link preview](#link-preview-whatsapp--social-sharing))
@@ -72,10 +77,10 @@ timetopack-react/
     ├── useCarousel.js      Scroll helper for the gallery and video carousels
     ├── useReveal.js        Scroll-reveal animations for headings and cards
     └── components/
-        ├── Nav.jsx         Sticky header with logo, links and WhatsApp button
+        ├── Nav.jsx         Sticky header with logo, links, WhatsApp button and mobile menu
         ├── Hero.jsx        Top banner with the photo slider
         ├── Strip.jsx       Highlights bar (rating, price, vehicle, destinations)
-        ├── Services.jsx    "One team for the whole trip"
+        ├── Services.jsx    Our services, Rentals & activities price cards, How it works
         ├── Packages.jsx    Package cards, filter and season switch
         ├── Experiences.jsx Photo tiles of activities
         ├── Gallery.jsx     Trip photo carousel
@@ -148,9 +153,13 @@ Banner slider photos should be **wide (landscape)**, about 1600–1800 px across
 
 Video cards link to Instagram. Use the reel's URL and a portrait (9:16) cover image.
 
+### Services, rentals and activity prices
+
+Edit `SERVICES`, `RENTALS` and `HOW_IT_WORKS` in `src/data.js`. Each rental card has `t` (title), `price` (in ₹), `from` (true shows "from"), `unit` (e.g. `/ day`), `d` (short description) and `icon` (bike, car, van, camera, boat, kayak or pottery).
+
 ### Reviews, FAQ, highlights
 
-Edit `REVIEWS`, `FAQ`, `HIGHLIGHTS` and `WHY` in `src/data.js`. The rating and review count (4.9 ★, 44 reviews) appear in three places; update all of them together: the first item of `HIGHLIGHTS` in `src/data.js`, the badge in `src/components/Hero.jsx`, and the score in `src/components/Reviews.jsx`.
+Edit `REVIEWS`, `FAQ`, `HIGHLIGHTS` and `WHY` in `src/data.js`. Each review can have a `photo`: the reviewer's Google profile picture link (on Google Maps, right-click their photo and choose *Copy image address*, then change the ending such as `=w36-h36-…` to `=s96-c` for a sharp image). Without a `photo`, or if Google removes it, the card shows a coloured initial instead. The rating and review count (4.9 ★, 45 reviews) appear in three places; update all of them together: the first item of `HIGHLIGHTS` in `src/data.js`, the badge in `src/components/Hero.jsx`, and the score in `src/components/Reviews.jsx`.
 
 ### Colours and fonts
 

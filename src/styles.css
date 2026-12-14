@@ -169,7 +169,8 @@ html{scroll-padding-top:76px;scroll-behavior:smooth}
 .score b{font:700 48px Poppins,sans-serif;line-height:1}.stars{color:var(--star);font-size:22px;letter-spacing:2px}
 .rv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
 .rv figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column}
-.rv blockquote{margin:10px 0 16px;font-size:16px}.rv figcaption{margin-top:auto;font-weight:700}.rv figcaption span{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+.rv blockquote{margin:10px 0 16px;font-size:16px}.rv figcaption{margin-top:auto;font-weight:700;display:flex;align-items:center;gap:12px}
+.rv-av{flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover;display:grid;place-items:center;color:#fff;font:600 19px Poppins,sans-serif;background:var(--teal2)}.rv figcaption div span{display:block;font-weight:400;font-size:13px;color:var(--soft)}
 .rv .stars{font-size:16px}
 .gl{margin-top:24px;display:inline-flex}.gl.btn{background:var(--navy);color:#fff}
 @media(max-width:960px){.rv{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.rv{grid-template-columns:1fr}}
