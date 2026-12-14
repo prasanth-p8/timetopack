@@ -64,6 +64,7 @@ timetopack-react/
 ├── vercel.json             Vercel build settings
 ├── public/                 Copied as-is into the build
 │   ├── img/                All photos, video covers and logo.png
+│   ├── robots.txt, sitemap.xml  For Google Search
 │   ├── og-image.jpg        Link preview image for WhatsApp / social sharing (1200×630)
 │   ├── favicon.ico         Browser tab icon (16/32/48 px)
 │   ├── favicon-32.png
@@ -177,6 +178,10 @@ Besides page views, scrolls and outbound clicks (GA "Enhanced measurement"), the
 | `instagram_click`, `maps_click` | Instagram or Google Maps links |
 
 To change the ID, edit `GA_ID` in `src/analytics.js`.
+
+### Google Search Console
+
+`timetopack.in` is verified in Google Search Console (Domain property, Time To Pack Google account) with a `google-site-verification` TXT record in Netlify DNS. **Never delete that TXT record.** `public/sitemap.xml` and `public/robots.txt` tell Google what to index; update `<lastmod>` in the sitemap after big content changes.
 
 ### Colours and fonts
 
