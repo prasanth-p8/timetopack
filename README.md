@@ -1,0 +1,194 @@
+# Time To Pack — Website
+
+The official website for **Time To Pack**, a Pondicherry-based travel company running affordable group trips with premium experiences: stays, bike or car, mangrove boating and trip photography, plus domestic and international tours (Kerala, Andaman and beyond).
+
+> *Pack your bag. We've planned the rest.*
+
+It is a single-page site built with **React 19** and **Vite 8**. It has no backend: enquiries go straight to WhatsApp with the trip details already typed in.
+
+---
+
+## Features
+
+- **Hero section** with the group photo, Google rating badge and WhatsApp call to action
+- **Packages** shown as luggage-tag cards, with:
+  - a filter: All / Pondicherry / Tours
+  - a season switch: Regular days / Christmas & New Year (peak prices, ribbon and extras)
+  - a "Book this" button that pre-selects the trip in the enquiry form
+- **Experiences**: mangrove boating, kayaking, Auroville, White Town walks, photography
+- **Photo gallery** and **Instagram reels** carousels (arrow buttons, swipe or keyboard ←/→)
+- **Google reviews** (4.9 ★, 44 reviews) with a link to all reviews
+- **Why Time To Pack**, **FAQ** (expandable) and **Contact** with phone numbers, address and map link
+- **WhatsApp enquiry form**: builds a ready-to-send message with name, trip, season, group size and dates
+- Light and dark mode (follows the device setting)
+- Responsive from mobile to desktop, keyboard accessible, and respects reduced-motion settings
+- Favicons for browser tabs, iPhone and Android home screens, plus link-preview tags for WhatsApp and social media sharing
+- Section links work directly, e.g. `yoursite.com/#packages`
+
+---
+
+## Business details used on the site
+
+| | |
+|---|---|
+| WhatsApp / Phone | +91 91504 03608 |
+| Phone | +91 63818 52867 |
+| Address | 77 Mariamman Koil Street, Gundu Salai Rd, Karamanikuppam, Puducherry 605005 |
+| Hours | Open 24 hours |
+| Instagram | [@time_to_pack_](https://www.instagram.com/time_to_pack_/) |
+| Google Maps | [Time To Pack](https://maps.app.goo.gl/UYXfHyNgR6NX84L86) |
+
+All of these are set in `src/data.js`. Change them there and they update everywhere on the site.
+
+---
+
+## Project structure
+
+```
+timetopack-react/
+├── index.html              Page shell: title, SEO and social tags, fonts, favicons
+├── vite.config.js          Vite config (base './' so the build works on any host or folder)
+├── netlify.toml            Netlify build settings
+├── vercel.json             Vercel build settings
+├── public/                 Copied as-is into the build
+│   ├── img/                All photos, video covers and logo.png
+│   ├── favicon.ico         Browser tab icon (16/32/48 px)
+│   ├── favicon-32.png
+│   ├── apple-touch-icon.png  iPhone home-screen icon
+│   ├── icon-192.png, icon-512.png  Android / Chrome icons
+│   └── site.webmanifest
+└── src/
+    ├── main.jsx            App entry point
+    ├── App.jsx             Page layout; shares the chosen season and trip between Packages and Contact
+    ├── data.js             ALL SITE CONTENT (packages, prices, reviews, FAQ, photos, contacts)
+    ├── styles.css          All styles (brand colours at the top in :root)
+    ├── useCarousel.js      Scroll helper for the gallery and video carousels
+    └── components/
+        ├── Nav.jsx         Sticky header with logo, links and WhatsApp button
+        ├── Hero.jsx        Top banner
+        ├── Strip.jsx       Highlights bar (rating, price, vehicle, destinations)
+        ├── Services.jsx    "One team for the whole trip"
+        ├── Packages.jsx    Package cards, filter and season switch
+        ├── Experiences.jsx Photo tiles of activities
+        ├── Gallery.jsx     Trip photo carousel
+        ├── Videos.jsx      Instagram reels carousel
+        ├── Arrows.jsx      Previous/next buttons used by both carousels
+        ├── Reviews.jsx     Google reviews
+        ├── Why.jsx         Reasons to book + Instagram banner
+        ├── Faq.jsx         Questions and answers
+        ├── Contact.jsx     Contact details and WhatsApp enquiry form
+        └── Footer.jsx
+```
+
+---
+
+## Getting started
+
+Requires [Node.js](https://nodejs.org) 18 or newer.
+
+```
+npm install
+npm run dev
+```
+
+Open the address it prints (usually http://localhost:5173). The page reloads automatically when you save a change.
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start the local development server |
+| `npm run build` | Build the live website into `dist/` |
+| `npm run preview` | Preview the built `dist/` locally (http://localhost:4173) |
+
+---
+
+## Updating content
+
+Almost every change is made in **`src/data.js`**. No layout code needs touching.
+
+### Packages and prices
+
+Each package looks like this:
+
+```js
+{ id: 'pb2', f: 'pondy', k: 'Pondicherry · Bike', t: '2 days / 1 night',
+  reg: null, peak: 3999,
+  inc: ['Room stay & breakfast', 'Bike for the trip', 'Mangrove boating'],
+  xp: 'Free photography & pub entry' }
+```
+
+| Field | Meaning |
+|---|---|
+| `id` | Unique short code (used by the enquiry form) |
+| `f` | Filter group: `'pondy'` or `'tour'` |
+| `k` | Small label above the title |
+| `t` | Title (duration) |
+| `reg` | Regular-day price per person, or `null` to show "Ask for price" |
+| `peak` | Christmas & New Year price per person, or `null` |
+| `from` | `true` to show "from" before the price |
+| `inc` | What's included (bullet list) |
+| `xp` | Extra item shown only in the Christmas & New Year view |
+
+The text under the season switch is in `SEASON_NOTE`.
+
+### Photos and videos
+
+1. Put the image in `public/img/` (compress it first; under 300 KB is ideal).
+2. Add or edit an entry in `GALLERY`, `EXPERIENCES` or `VIDEOS` in `src/data.js`, for example `img: 'img/newphoto.jpg'`.
+3. Always fill in `alt` with a short description of the photo, for accessibility and Google.
+
+Video cards link to Instagram. Use the reel's URL and a portrait (9:16) cover image.
+
+### Reviews, FAQ, highlights
+
+Edit `REVIEWS`, `FAQ`, `HIGHLIGHTS` and `WHY` in `src/data.js`. The rating and review count (4.9 ★, 44 reviews) appear in three places; update all of them together: the first item of `HIGHLIGHTS` in `src/data.js`, the badge in `src/components/Hero.jsx`, and the score in `src/components/Reviews.jsx`.
+
+### Colours and fonts
+
+Brand colours are CSS variables at the top of `src/styles.css`: `--teal`, `--navy`, `--sun` (yellow) and `--coral`. Fonts are Poppins (headings), Nunito Sans (body) and Kaushan Script (accent line), loaded from Google Fonts in `index.html`.
+
+### Favicon
+
+To change the icon, replace the files in `public/` (`favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`) with new square images of the same sizes.
+
+---
+
+## Deploying (going live)
+
+Build the site first:
+
+```
+npm run build
+```
+
+This creates the `dist/` folder, a complete static website. Choose one host:
+
+### Netlify (easiest, free)
+- **Drag and drop:** at app.netlify.com choose *Add new site → Deploy manually* and drop in the `dist` folder.
+- **From GitHub:** connect the repository. `netlify.toml` already sets the build command (`npm run build`) and publish folder (`dist`). Every push redeploys automatically.
+
+### Vercel (free)
+Import the GitHub repository at vercel.com/new. `vercel.json` already contains the settings.
+
+### Existing web hosting (cPanel, Hostinger, GoDaddy, etc.)
+Upload everything **inside** `dist/` (not the folder itself) to `public_html` using the File Manager or FTP.
+
+### GitHub Pages
+Push the repository, then publish the contents of `dist/` with a GitHub Pages Action or the `gh-pages` package. The relative `base: './'` setting means it works from a sub-path too.
+
+### Custom domain
+In your host's dashboard, add your domain (e.g. `timetopack.in`), then update the DNS records at your domain registrar as the host instructs. HTTPS is free and automatic on Netlify, Vercel and GitHub Pages.
+
+> After deploying an update, visitors may need a hard refresh (Ctrl+F5) to see a new favicon, as browsers cache icons for a long time.
+
+---
+
+## Tech stack
+
+- [React 19](https://react.dev)
+- [Vite 8](https://vite.dev) with `@vitejs/plugin-react`
+- Plain CSS (no framework), Google Fonts
+- No backend or database; enquiries go through WhatsApp click-to-chat (`wa.me`) links
+
+---
+
+© Time To Pack · Affordable trips, premium experiences · Pondicherry · Kerala · Andaman · and beyond
