@@ -4,13 +4,17 @@ The official website for **Time To Pack**, a Pondicherry-based travel company ru
 
 > *Pack your bag. We've planned the rest.*
 
+**Live site: [https://timetopack.in](https://timetopack.in)**
+
+[![Live site](https://img.shields.io/badge/live-timetopack.in-3f9c8f)](https://timetopack.in)
+
 It is a single-page site built with **React 19** and **Vite 8**. It has no backend: enquiries go straight to WhatsApp with the trip details already typed in.
 
 ---
 
 ## Features
 
-- **Hero section** with the group photo, Google rating badge and WhatsApp call to action
+- **Hero photo slider**: full-banner trip photos that crossfade with a slow zoom every 5 seconds, with dots, arrows, pause/play and swipe on phones (pauses on hover), plus the Google rating badge and WhatsApp call to action
 - **Packages** shown as luggage-tag cards, with:
   - a filter: All / Pondicherry / Tours
   - a season switch: Regular days / Christmas & New Year (peak prices, ribbon and extras)
@@ -21,7 +25,8 @@ It is a single-page site built with **React 19** and **Vite 8**. It has no backe
 - **Why Time To Pack**, **FAQ** (expandable) and **Contact** with phone numbers, address and map link
 - **WhatsApp enquiry form**: builds a ready-to-send message with name, trip, season, group size and dates
 - Light and dark mode (follows the device setting)
-- Responsive from mobile to desktop, keyboard accessible, and respects reduced-motion settings
+- **Animations**: page text rises in on load, sections and cards fade up as you scroll, cards and buttons lift on hover, and the header WhatsApp button pulses softly
+- Responsive from mobile to desktop, keyboard accessible, and respects reduced-motion settings (no slider autoplay or motion for visitors who turn animations off)
 - Favicons for browser tabs, iPhone and Android home screens, plus link-preview tags for WhatsApp and social media sharing
 - Section links work directly, e.g. `yoursite.com/#packages`
 
@@ -63,9 +68,10 @@ timetopack-react/
     ├── data.js             ALL SITE CONTENT (packages, prices, reviews, FAQ, photos, contacts)
     ├── styles.css          All styles (brand colours at the top in :root)
     ├── useCarousel.js      Scroll helper for the gallery and video carousels
+    ├── useReveal.js        Scroll-reveal animations for headings and cards
     └── components/
         ├── Nav.jsx         Sticky header with logo, links and WhatsApp button
-        ├── Hero.jsx        Top banner
+        ├── Hero.jsx        Top banner with the photo slider
         ├── Strip.jsx       Highlights bar (rating, price, vehicle, destinations)
         ├── Services.jsx    "One team for the whole trip"
         ├── Packages.jsx    Package cards, filter and season switch
@@ -133,8 +139,10 @@ The text under the season switch is in `SEASON_NOTE`.
 ### Photos and videos
 
 1. Put the image in `public/img/` (compress it first; under 300 KB is ideal).
-2. Add or edit an entry in `GALLERY`, `EXPERIENCES` or `VIDEOS` in `src/data.js`, for example `img: 'img/newphoto.jpg'`.
+2. Add or edit an entry in `HERO_SLIDES` (banner slider), `GALLERY`, `EXPERIENCES` or `VIDEOS` in `src/data.js`, for example `img: 'img/newphoto.jpg'`.
 3. Always fill in `alt` with a short description of the photo, for accessibility and Google.
+
+Banner slider photos should be **wide (landscape)**, about 1600–1800 px across; tall photos look blurry and cropped when stretched across the banner. Each slide's `pos` (e.g. `'center 60%'`) controls which part of the photo stays in view when cropped.
 
 Video cards link to Instagram. Use the reel's URL and a portrait (9:16) cover image.
 
@@ -152,7 +160,24 @@ To change the icon, replace the files in `public/` (`favicon.ico`, `favicon-32.p
 
 ---
 
-## Deploying (going live)
+## Hosting (current live setup)
+
+| | |
+|---|---|
+| Live site | [https://timetopack.in](https://timetopack.in) (`www.timetopack.in` and `http://` redirect here) |
+| Hosting | Netlify (free plan), auto-deploys from the GitHub `main` branch |
+| Netlify address | [timetopack98.netlify.app](https://timetopack98.netlify.app) |
+| Domain | `timetopack.in`, registered at GoDaddy (renews Dec 2027 at ₹899 + GST; keep auto-renew on) |
+| DNS | Netlify DNS: GoDaddy's nameservers are set to `dns1–dns4.p06.nsone.net`. Add any new DNS records (e.g. for business email) in **Netlify**, not GoDaddy |
+| HTTPS | Free Let's Encrypt certificate from Netlify, renewed automatically |
+
+**To publish a change:** commit and push to `main`. Netlify rebuilds and the live site updates in about a minute.
+
+**"Powered by Netlify" badge:** Netlify adds this badge to sites on its free plan; it is not part of this code. Turn it off in Netlify under **Project configuration → General → "Powered by Netlify" badge**. If that switch is locked, it needs a paid Netlify plan.
+
+---
+
+## Deploying elsewhere
 
 Build the site first:
 
