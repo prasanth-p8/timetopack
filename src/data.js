@@ -9,6 +9,15 @@ export const INSTAGRAM = 'https://www.instagram.com/time_to_pack_/';
 export const MAPS = 'https://maps.app.goo.gl/UYXfHyNgR6NX84L86';
 export const ADDRESS = '77 Mariamman Koil Street, Gundu Salai Rd, Karamanikuppam, Puducherry 605005';
 
+// Hero banner carousel slides, shown in this order. `pos` = which part of the photo stays in view when cropped.
+export const HERO_SLIDES = [
+  { img: 'img/sunsetbeach.jpg', alt: 'A big Time To Pack group standing together on the beach at dusk', cap: 'Sunset at the beach', pos: 'center 60%' },
+  { img: 'img/harbourboat.jpg', alt: 'Travellers smiling on a canopy boat ride past colourful fishing boats', cap: 'Harbour boat ride', pos: 'center 55%' },
+  { img: 'img/muralgroup.jpg', alt: 'A Time To Pack group seated together in front of a hand-painted mural', cap: 'Group photo stop', pos: 'center 45%' },
+  { img: 'img/hearts.jpg', alt: 'Friends making heart signs in front of a painted wall in White Town', cap: "Girls' trip, French Quarter", pos: 'center 35%' },
+  { img: 'img/auroville.jpg', alt: 'The golden Matrimandir dome at Auroville under a cloudy sky', cap: 'Auroville & Matrimandir', pos: 'center 55%' },
+];
+
 // reg = regular-day price, peak = Christmas & New Year price. null = not published yet ("Ask for price").
 export const PACKAGES = [
   { id: 'pb2', f: 'pondy', k: 'Pondicherry · Bike', t: '2 days / 1 night', reg: null, peak: 3999, inc: ['Room stay & breakfast', 'Bike for the trip', 'Mangrove boating'], xp: 'Free photography & pub entry' },
