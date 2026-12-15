@@ -7,12 +7,24 @@ const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)'
 export default function Hero() {
   const n = HERO_SLIDES.length;
   const [cur, setCur] = useState(0);
-  const [playing, setPlaying] = useState(() => !reducedMotion());
+  const [playing, setPlaying] = useState(true);
   const [hovering, setHovering] = useState(false);
+  // Only the first photo loads with the page; the rest follow once the page has finished loading.
+  const [loadRest, setLoadRest] = useState(false);
   const touchX = useRef(null);
 
   const go = (i) => setCur((i + n) % n);
   const step = (d) => setCur((c) => (c + d + n) % n);
+
+  useEffect(() => {
+    const go = () => setLoadRest(true);
+    if (document.readyState === 'complete') go();
+    else window.addEventListener('load', go, { once: true });
+    return () => window.removeEventListener('load', go);
+  }, []);
+
+  // Visitors who turned off animations: no autoplay (checked after load so the pre-rendered page matches).
+  useEffect(() => { if (reducedMotion()) setPlaying(false); }, []);
 
   // Auto-advance, paused while the visitor hovers/focuses the banner or the tab is hidden.
   useEffect(() => {
@@ -33,8 +45,7 @@ export default function Hero() {
     <section className="hero" id="top"><div className="wrap">
       <div className="copy">
         <div className="tags"><span>Pondicherry specialists</span><span>Domestic &amp; international</span></div>
-        <p className="script">Explore Pondicherry &amp; beyond</p>
-        <h1>Pack your bag. We've planned the rest.</h1>
+        <h1><span className="script">Pondicherry tour packages &amp; group trips</span> Pack your bag. We've planned the rest.</h1>
         <p className="lead">Affordable trips with premium experiences: stays, vehicle, mangrove boating and photos, sorted for your group.</p>
         <div className="btns">
           <a className="btn wa" href="#contact">Plan my trip on WhatsApp</a>
@@ -64,7 +75,9 @@ export default function Hero() {
             aria-hidden={i !== cur}
           >
             <img
-              src={s.img}
+              src={i === 0 || i === cur || loadRest ? s.img : undefined}
+              srcSet={(i === 0 || i === cur || loadRest) && s.img.endsWith('.webp') ? `${s.img.replace('.webp', '-800.webp')} 800w, ${s.img} 1600w` : undefined}
+              sizes="(max-width: 860px) 100vw, 62vw"
               alt={s.alt}
               style={{ objectPosition: s.pos }}
               fetchPriority={i === 0 ? 'high' : undefined}

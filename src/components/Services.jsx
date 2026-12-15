@@ -36,7 +36,7 @@ export default function Services() {
           </article>
         ))}
       </div>
-      <h3 className="sub-h" id="rentals">Rentals &amp; activities</h3>
+      <h3 className="sub-h" id="rentals">Rentals &amp; activities in Pondicherry</h3>
       <p className="intro">Add a ride or an experience to your trip, or book one on its own.</p>
       <div className="rent">
         {RENTALS.map((r) => (

@@ -30,7 +30,7 @@ export default function Packages({ season, setSeason, onPick }) {
   return (
     <section className="band" id="packages"><div className="wrap">
       <div className="head">
-        <div><h2>Packages</h2><p className="intro">Prices are per person. Pondicherry packages need a minimum of 4 people.</p></div>
+        <div><h2>Tour packages</h2><p className="intro">Prices are per person. Pondicherry packages need a minimum of 4 people.</p></div>
         <div className="tabs" role="group" aria-label="Filter packages">
           {FILTERS.map(([f, label]) => (
             <button key={f} className="tab" aria-pressed={filter === f} onClick={() => setFilter(f)}>{label}</button>

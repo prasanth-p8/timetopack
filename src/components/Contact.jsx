@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { track } from '../analytics.js';
 import { PACKAGES, PHONES, WHATSAPP, MAPS, INSTAGRAM, ADDRESS } from '../data.js';
 
@@ -14,7 +14,8 @@ export default function Contact({ season, trip, setTrip }) {
   const [result, setResult] = useState(null); // null | { error } | { url }
   const nameRef = useRef(null);
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
-  const min = today();
+  const [min, setMin] = useState(undefined);
+  useEffect(() => setMin(today()), []);
 
   const submit = (e) => {
     e.preventDefault();

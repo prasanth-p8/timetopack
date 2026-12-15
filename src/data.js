@@ -11,11 +11,11 @@ export const ADDRESS = '77 Mariamman Koil Street, Gundu Salai Rd, Karamanikuppam
 
 // Hero banner carousel slides, shown in this order. `pos` = which part of the photo stays in view when cropped.
 export const HERO_SLIDES = [
-  { img: 'img/sunsetbeach.jpg', alt: 'A big Time To Pack group standing together on the beach at dusk', cap: 'Sunset at the beach', pos: 'center 60%' },
-  { img: 'img/harbourboat.jpg', alt: 'Travellers smiling on a canopy boat ride past colourful fishing boats', cap: 'Harbour boat ride', pos: 'center 55%' },
-  { img: 'img/muralgroup.jpg', alt: 'A Time To Pack group seated together in front of a hand-painted mural', cap: 'Group photo stop', pos: 'center 45%' },
-  { img: 'img/hearts.jpg', alt: 'Friends making heart signs in front of a painted wall in White Town', cap: "Girls' trip, French Quarter", pos: 'center 35%' },
-  { img: 'img/auroville.jpg', alt: 'The golden Matrimandir dome at Auroville under a cloudy sky', cap: 'Auroville & Matrimandir', pos: 'center 55%' },
+  { img: 'img/sunsetbeach.webp', alt: 'A big Time To Pack group standing together on the beach at dusk', cap: 'Sunset at the beach', pos: 'center 60%' },
+  { img: 'img/harbourboat.webp', alt: 'Travellers smiling on a canopy boat ride past colourful fishing boats', cap: 'Harbour boat ride', pos: 'center 55%' },
+  { img: 'img/muralgroup.webp', alt: 'A Time To Pack group seated together in front of a hand-painted mural', cap: 'Group photo stop', pos: 'center 45%' },
+  { img: 'img/hearts.webp', alt: 'Friends making heart signs in front of a painted wall in White Town', cap: "Girls' trip, French Quarter", pos: 'center 35%' },
+  { img: 'img/auroville.webp', alt: 'The golden Matrimandir dome at Auroville under a cloudy sky', cap: 'Auroville & Matrimandir', pos: 'center 55%' },
 ];
 
 // reg = regular-day price, peak = Christmas & New Year price. null = not published yet ("Ask for price").
@@ -91,35 +91,35 @@ export const HIGHLIGHTS = [
 ];
 
 export const EXPERIENCES = [
-  { img: 'img/mangrove.jpg', b: 'Mangrove boating', s: 'Quiet backwaters, included in every Pondy package' },
-  { img: 'img/kayak.jpg', b: 'Kayaking', s: 'Paddle out at golden hour' },
-  { img: 'img/auroville.jpg', b: 'Auroville & Matrimandir', s: 'The golden dome and its calm', pos: 'center 45%' },
-  { img: 'img/heritage.jpg', b: 'White Town walks', s: 'French streets, cafés and colour' },
-  { img: 'img/groupphoto.jpg', b: 'Trip photography', s: "Complimentary, so nobody's left out" },
+  { img: 'img/mangrove.webp', b: 'Mangrove boating', s: 'Quiet backwaters, included in every Pondy package' },
+  { img: 'img/kayak.webp', b: 'Kayaking', s: 'Paddle out at golden hour' },
+  { img: 'img/auroville.webp', b: 'Auroville & Matrimandir', s: 'The golden dome and its calm', pos: 'center 45%' },
+  { img: 'img/heritage.webp', b: 'White Town walks', s: 'French streets, cafés and colour' },
+  { img: 'img/groupphoto.webp', b: 'Trip photography', s: "Complimentary, so nobody's left out" },
 ];
 
 export const GALLERY = [
-  { img: 'img/sunsetbeach.jpg', alt: 'A big Time To Pack group on the beach at dusk', cap: 'Sunset at the beach' },
-  { img: 'img/hearts.jpg', alt: 'Friends making heart signs in front of a painted wall in White Town', cap: 'Hearts in White Town' },
-  { img: 'img/pedalboat.jpg', alt: 'Travellers in life jackets on a pedal boat among palm trees', cap: 'Boating in the backwaters' },
-  { img: 'img/boysgang.jpg', alt: 'A group of friends posing on a French Quarter street', cap: "Boys' trip, French Quarter" },
-  { img: 'img/harbourboat.jpg', alt: 'Group on a boat ride past colourful fishing boats', cap: 'Harbour boat ride' },
-  { img: 'img/girlsyellow.jpg', alt: 'Friends in summer dresses against a yellow heritage wall', cap: "Girls' trip, White Town" },
-  { img: 'img/muralgroup.jpg', alt: 'Group seated in front of a hand-painted mural', cap: 'Group photo stop' },
-  { img: 'img/beach.jpg', alt: 'Group celebrating on the Pondicherry seafront', cap: 'Rock Beach, Pondicherry' },
-  { img: 'img/whitetown.jpg', alt: 'Travellers posing in White Town', cap: 'White Town café stop' },
-  { img: 'img/mangrove.jpg', alt: 'Friends on a mangrove boat', cap: 'Mangrove boating' },
-  { img: 'img/bougainvillea.jpg', alt: 'Traveller under bougainvillea in the French Quarter', cap: 'French Quarter colours' },
-  { img: 'img/streetwalk.jpg', alt: 'Friends walking down a tree-lined Pondicherry street', cap: 'Exploring the streets' },
-  { img: 'img/heritage.jpg', alt: 'Traveller outside a yellow heritage building', cap: 'Heritage town photo walk' },
+  { img: 'img/sunsetbeach.webp', alt: 'A big Time To Pack group on the beach at dusk', cap: 'Sunset at the beach' },
+  { img: 'img/hearts.webp', alt: 'Friends making heart signs in front of a painted wall in White Town', cap: 'Hearts in White Town' },
+  { img: 'img/pedalboat.webp', alt: 'Travellers in life jackets on a pedal boat among palm trees', cap: 'Boating in the backwaters' },
+  { img: 'img/boysgang.webp', alt: 'A group of friends posing on a French Quarter street', cap: "Boys' trip, French Quarter" },
+  { img: 'img/harbourboat.webp', alt: 'Group on a boat ride past colourful fishing boats', cap: 'Harbour boat ride' },
+  { img: 'img/girlsyellow.webp', alt: 'Friends in summer dresses against a yellow heritage wall', cap: "Girls' trip, White Town" },
+  { img: 'img/muralgroup.webp', alt: 'Group seated in front of a hand-painted mural', cap: 'Group photo stop' },
+  { img: 'img/beach.webp', alt: 'Group celebrating on the Pondicherry seafront', cap: 'Rock Beach, Pondicherry' },
+  { img: 'img/whitetown.webp', alt: 'Travellers posing in White Town', cap: 'White Town café stop' },
+  { img: 'img/mangrove.webp', alt: 'Friends on a mangrove boat', cap: 'Mangrove boating' },
+  { img: 'img/bougainvillea.webp', alt: 'Traveller under bougainvillea in the French Quarter', cap: 'French Quarter colours' },
+  { img: 'img/streetwalk.webp', alt: 'Friends walking down a tree-lined Pondicherry street', cap: 'Exploring the streets' },
+  { img: 'img/heritage.webp', alt: 'Traveller outside a yellow heritage building', cap: 'Heritage town photo walk' },
 ];
 
 export const VIDEOS = [
-  { url: 'https://www.instagram.com/p/Dg1TKgfoISD/', img: 'img/v-pondy.jpg', alt: 'Pondicherry by boat video cover', b: 'Pondicherry by boat', s: 'Sunset ride on the backwaters' },
-  { url: 'https://www.instagram.com/p/DgUwcU1SdrD/', img: 'img/v-mangrove.jpg', alt: 'Mangrove boating video cover', b: 'Mangrove boating', s: 'A college group out on the mangroves' },
-  { url: 'https://www.instagram.com/reel/DSAiOk1EiV5/', img: 'img/v-girls.jpg', alt: 'Girls just wanna have fun video cover', b: 'Girls just wanna have fun', s: 'Beaches, cafés, shopping streets, night vibes' },
-  { url: 'https://www.instagram.com/reel/DO5we72Evkk/', img: 'img/v-bus.jpg', alt: 'Pure vibes on the road video cover', b: 'Pure vibes on the road', s: 'The party starts on the bus' },
-  { url: 'https://www.instagram.com/reel/DNlJcSQz_qb/', img: 'img/v-munnar.jpg', alt: 'Munnar jeep safari video cover', b: 'Munnar jeep safari', s: 'Off-road, tents and a campfire' },
+  { url: 'https://www.instagram.com/p/Dg1TKgfoISD/', img: 'img/v-pondy.webp', alt: 'Pondicherry by boat video cover', b: 'Pondicherry by boat', s: 'Sunset ride on the backwaters' },
+  { url: 'https://www.instagram.com/p/DgUwcU1SdrD/', img: 'img/v-mangrove.webp', alt: 'Mangrove boating video cover', b: 'Mangrove boating', s: 'A college group out on the mangroves' },
+  { url: 'https://www.instagram.com/reel/DSAiOk1EiV5/', img: 'img/v-girls.webp', alt: 'Girls just wanna have fun video cover', b: 'Girls just wanna have fun', s: 'Beaches, cafés, shopping streets, night vibes' },
+  { url: 'https://www.instagram.com/reel/DO5we72Evkk/', img: 'img/v-bus.webp', alt: 'Pure vibes on the road video cover', b: 'Pure vibes on the road', s: 'The party starts on the bus' },
+  { url: 'https://www.instagram.com/reel/DNlJcSQz_qb/', img: 'img/v-munnar.webp', alt: 'Munnar jeep safari video cover', b: 'Munnar jeep safari', s: 'Off-road, tents and a campfire' },
 ];
 
 // photo: the reviewer's Google profile picture (right-click their photo on Google Maps > Copy image address).

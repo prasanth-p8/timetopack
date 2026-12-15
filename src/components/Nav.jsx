@@ -37,7 +37,7 @@ export default function Nav() {
   return (
     <header ref={headerRef} className={`nav${scrolled ? ' scrolled' : ''}${open ? ' menu-open' : ''}`}><div className="wrap">
       <a className="logo" href="#top" aria-label="Time To Pack home">
-        <img src="img/logo.png" alt="Time To Pack" width="440" height="224" />
+        <img src="img/logo-220.webp" alt="Time To Pack" width="440" height="224" />
       </a>
       <button
         ref={btnRef}

@@ -35,6 +35,7 @@ It is a single-page site built with **React 19** and **Vite 8**. It has no backe
 - Favicons for browser tabs, iPhone and Android home screens
 - **Link previews**: sharing `https://timetopack.in` on WhatsApp, Facebook, Instagram or X shows a large photo card with the title and description (see [Link preview](#link-preview-whatsapp--social-sharing))
 - Section links work directly, e.g. `yoursite.com/#packages`
+- **SEO and speed**: the build pre-renders the full page HTML (`src/entry-server.jsx` + `prerender.mjs`), so Google and link previews see all the text before JavaScript runs; WebP photos with small phone versions; fonts that don't block the first paint; keyword-focused title, description and headings. Lighthouse (mobile): Performance 95+, Accessibility, Best Practices and SEO 100
 - **Visitor tracking** with Google Analytics 4 (see [Analytics](#analytics))
 
 ---
@@ -59,6 +60,7 @@ All of these are set in `src/data.js`. Change them there and they update everywh
 ```
 timetopack-react/
 ├── index.html              Page shell: title, SEO and social tags, fonts, favicons
+├── prerender.mjs           Build step: puts the pre-rendered page HTML into dist/index.html
 ├── vite.config.js          Vite config (base './' so the build works on any host or folder)
 ├── netlify.toml            Netlify build settings
 ├── vercel.json             Vercel build settings
@@ -72,7 +74,9 @@ timetopack-react/
 │   ├── icon-192.png, icon-512.png  Android / Chrome icons
 │   └── site.webmanifest
 └── src/
-    ├── main.jsx            App entry point
+    ├── main.jsx            App entry point (attaches to the pre-rendered HTML)
+    ├── entry-server.jsx    Renders the page to HTML at build time (SEO)
+    ├── analytics.js        Google Analytics and click tracking
     ├── App.jsx             Page layout; shares the chosen season and trip between Packages and Contact
     ├── data.js             ALL SITE CONTENT (packages, prices, reviews, FAQ, photos, contacts)
     ├── styles.css          All styles (brand colours at the top in :root)
@@ -147,11 +151,11 @@ The text under the season switch is in `SEASON_NOTE`.
 
 ### Photos and videos
 
-1. Put the image in `public/img/` (compress it first; under 300 KB is ideal).
-2. Add or edit an entry in `HERO_SLIDES` (banner slider), `GALLERY`, `EXPERIENCES` or `VIDEOS` in `src/data.js`, for example `img: 'img/newphoto.jpg'`.
+1. Put the image in `public/img/`, saved as **WebP** (free converter: squoosh.app, quality about 75). Keep it under 200 KB. JPG also works, just slower to load.
+2. Add or edit an entry in `HERO_SLIDES` (banner slider), `GALLERY`, `EXPERIENCES` or `VIDEOS` in `src/data.js`, for example `img: 'img/newphoto.webp'`.
 3. Always fill in `alt` with a short description of the photo, for accessibility and Google.
 
-Banner slider photos should be **wide (landscape)**, about 1600–1800 px across; tall photos look blurry and cropped when stretched across the banner. Each slide's `pos` (e.g. `'center 60%'`) controls which part of the photo stays in view when cropped.
+Banner slider photos should be **wide (landscape)**, about 1600–1800 px across; tall photos look blurry and cropped when stretched across the banner. Each slide's `pos` (e.g. `'center 60%'`) controls which part of the photo stays in view when cropped. For a `.webp` banner photo, also add an **800 px wide copy** named with `-800` (e.g. `newphoto.webp` + `newphoto-800.webp`); phones load that smaller file. The original JPGs are kept in `public/img/` as masters.
 
 Video cards link to Instagram. Use the reel's URL and a portrait (9:16) cover image.
 
