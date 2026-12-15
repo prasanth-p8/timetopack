@@ -15,10 +15,18 @@ export function initAnalytics() {
   window.gtag('js', new Date());
   window.gtag('config', GA_ID, debug ? { debug_mode: true } : {});
 
-  const s = document.createElement('script');
-  s.async = true;
-  s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
-  document.head.appendChild(s);
+  // Download Google's script only after the page has loaded and the browser is idle,
+  // so it never slows the first view. Anything tracked before then waits in dataLayer
+  // and is sent as soon as the script arrives, so no visit or click is lost.
+  const load = () => {
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
+    document.head.appendChild(s);
+  };
+  const whenIdle = () => (window.requestIdleCallback ? requestIdleCallback(load, { timeout: 3000 }) : setTimeout(load, 1500));
+  if (document.readyState === 'complete') whenIdle();
+  else window.addEventListener('load', whenIdle, { once: true });
 
   // One listener for every important click on the page.
   document.addEventListener('click', (e) => {

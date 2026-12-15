@@ -169,7 +169,7 @@ Edit `REVIEWS`, `FAQ`, `HIGHLIGHTS` and `WHY` in `src/data.js`. Each review can 
 
 ### Analytics
 
-Google Analytics 4 (Measurement ID `G-GW5S7DF1PX`, set in `src/analytics.js`) runs only on `timetopack.in`, so local testing is never counted. Add `?ga_debug=1` to any URL to test it in GA's **Admin → DebugView**.
+Google Analytics 4 (Measurement ID `G-GW5S7DF1PX`, set in `src/analytics.js`) runs only on `timetopack.in`, so local testing is never counted. Google's script is downloaded only after the page has finished loading, so it never slows the first view; anything tracked before then is queued and still sent. Add `?ga_debug=1` to any URL to test it in GA's **Admin → DebugView**.
 
 Besides page views, scrolls and outbound clicks (GA "Enhanced measurement"), the site sends these events:
 
