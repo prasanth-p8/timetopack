@@ -6,7 +6,7 @@ The official website for **Time To Pack**, a Pondicherry-based travel company ru
 
 **Live site: [https://timetopack.in](https://timetopack.in)**
 
-[![Live site](https://img.shields.io/badge/live-timetopack.in-3f9c8f)](https://timetopack.in)
+[![Live site](https://img.shields.io/badge/live-timetopack.in-3f9c8f)](https://timetopack.in) [![PageSpeed mobile](https://img.shields.io/badge/PageSpeed_mobile-100%20%7C%20100%20%7C%20100%20%7C%20100-0cce6b)](https://pagespeed.web.dev/analysis?url=https%3A%2F%2Ftimetopack.in%2F&form_factor=mobile)
 
 It is a single-page site built with **React 19** and **Vite 8**. It has no backend: enquiries go straight to WhatsApp with the trip details already typed in.
 
@@ -35,8 +35,32 @@ It is a single-page site built with **React 19** and **Vite 8**. It has no backe
 - Favicons for browser tabs, iPhone and Android home screens
 - **Link previews**: sharing `https://timetopack.in` on WhatsApp, Facebook, Instagram or X shows a large photo card with the title and description (see [Link preview](#link-preview-whatsapp--social-sharing))
 - Section links work directly, e.g. `yoursite.com/#packages`
-- **SEO and speed**: the build pre-renders the full page HTML (`src/entry-server.jsx` + `prerender.mjs`), so Google and link previews see all the text before JavaScript runs; WebP photos with small phone versions; fonts that don't block the first paint; keyword-focused title, description and headings. Lighthouse (mobile): Performance 95+, Accessibility, Best Practices and SEO 100
+- **SEO and speed**: the build pre-renders the full page HTML (`src/entry-server.jsx` + `prerender.mjs`), so Google and link previews see all the text before JavaScript runs; WebP photos with small phone versions; fonts that don't block the first paint; keyword-focused title, description and headings; Google Analytics loads only after the page. Google PageSpeed (mobile): **100 / 100 / 100 / 100** (see [PageSpeed results](#pagespeed-results))
 - **Visitor tracking** with Google Analytics 4 (see [Analytics](#analytics))
+
+---
+
+## PageSpeed results
+
+Google PageSpeed Insights, **mobile**, live site `https://timetopack.in` (15 Dec 2026, Lighthouse 13.8, emulated Moto G Power on slow 4G):
+
+| Performance | Accessibility | Best Practices | SEO |
+|:---:|:---:|:---:|:---:|
+| **100** | **100** | **100** | **100** |
+
+| Metric | Result | Google's "good" limit |
+|---|---|---|
+| First Contentful Paint | 1.0 s | under 1.8 s |
+| Largest Contentful Paint | 1.6 s | under 2.5 s |
+| Total Blocking Time | 20 ms | under 200 ms |
+| Cumulative Layout Shift | 0 | under 0.1 |
+| Speed Index | 2.1 s | under 3.4 s |
+
+Before the SEO and speed work (same day) the mobile scores were Performance 82, Accessibility 97, Best Practices 100, SEO 100, with Largest Contentful Paint at 4.5 s.
+
+What made the difference: pre-rendered page HTML, WebP photos with 800 px phone versions, only the first banner photo loading with the page, non-blocking fonts, a small WebP logo, Google Analytics loading after the page, and larger tap targets for the slideshow dots.
+
+Re-test any time at [pagespeed.web.dev](https://pagespeed.web.dev/analysis?url=https%3A%2F%2Ftimetopack.in%2F&form_factor=mobile). Scores vary by a few points between runs; run it two or three times.
 
 ---
 
