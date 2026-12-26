@@ -266,7 +266,8 @@ html.motion .copy.tilt{transform:perspective(1200px) rotateX(var(--rx)) rotateY(
 .tilt>:is(.price,.rent-price,svg,.btn){translate:0 0 28px}
 
 /* Photo strip in perspective (transforms are set by useCoverflow.js) */
-.gal.flow{--w:min(420px,80vw);padding:20px calc(50% - var(--w)/2);overflow-y:hidden}
+/* isolate: keeps the photos' stacking order inside the strip, so they never cover the sticky header */
+.gal.flow{isolation:isolate;--w:min(420px,80vw);padding:20px calc(50% - var(--w)/2);overflow-y:hidden}
 .gal.flow figure{position:relative;scroll-snap-align:center;cursor:pointer}
 .gal.flow img{box-shadow:0 14px 30px rgba(19,35,45,.2)}
 .gal.flow figcaption{text-align:center;opacity:var(--cap,1)}
