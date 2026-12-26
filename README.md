@@ -61,7 +61,7 @@ Top to bottom, with the link you can share to jump straight to each part:
 | 2 | Banner: "Pondicherry tour packages & group trips", slogan, photo slider, 4.9 ★ badge | `#top` | `Hero.jsx` |
 | 3 | Highlights bar: rating, price, vehicle, destinations | | `Strip.jsx` |
 | 4 | Our services, Rentals & activities price cards, How it works | `#services`, `#rentals` | `Services.jsx` |
-| 5 | Tour packages: filter, season switch, luggage-tag cards | `#packages` | `Packages.jsx` |
+| 5 | Tour packages: filter, luggage-tag cards | `#packages` | `Packages.jsx` |
 | 6 | Things to do in Pondicherry with us | `#experiences` | `Experiences.jsx` |
 | 7 | Trip photo gallery | | `Gallery.jsx` |
 | 8 | Instagram reels | | `Videos.jsx` |
@@ -93,17 +93,18 @@ Example: `https://timetopack.in/#packages` opens the page at the packages.
   | Pottery | from ₹200 / session |
 
 - **How it works** strip: Tell us your plan → We sort everything → Just pack and go (cards rise in, numbers pop in)
-- **Tour packages** as luggage-tag cards, with a filter (All / Pondicherry / Tours), a season switch (Regular days / Christmas & New Year with peak prices, ribbon and extras) and a **Book this** button that pre-selects the trip in the enquiry form
+- **Tour packages** as luggage-tag cards, with a filter (All / Pondicherry / Tours) and a **Book this** button that pre-selects the trip in the enquiry form
 - **Photo gallery** and **Instagram reels** carousels (arrow buttons, swipe or keyboard ←/→)
 - **Google reviews** (4.9 ★, 45 reviews): six 5-star reviews with each reviewer's real Google profile photo, plus a link to all reviews
-- **WhatsApp enquiry form**: builds a message with name, trip, season, group size and dates; the earliest selectable date is today
+- **WhatsApp enquiry form**: builds a message with name, trip, group size and dates; the earliest selectable date is today
 - **Mobile menu**: ☰ button on phones; closes on tapping a link, pressing Escape or tapping outside
 
 ### Design
 - Brand teal, navy, sunny yellow and coral on a warm cream background; Poppins, Nunito Sans and Kaushan Script fonts
 - **Always light colours**, even when the visitor's device is in dark mode (`data-theme="light"` on `<html>` in `index.html`; remove it to follow the device setting)
 - All text meets **WCAG AA** contrast in every section
-- **Animations**: banner text rises in on load; sections and cards fade up as you scroll (text already on screen never fades out, and nothing is left hidden after fast scrolling or jump links); cards and buttons lift on hover; the header WhatsApp button pulses softly
+- **Animations**: banner text rises in on load; sections and cards fade up as you scroll (text already on screen never fades out, and nothing is left hidden after fast scrolling or jump links); cards and buttons lift on hover; **3D effects** (see below); the header WhatsApp button pulses softly
+- **3D effects** (plain CSS, no extra packages): banner photos swing in with depth, cards flip up as you scroll, cards tilt towards the mouse with a soft light (`useTilt.js`), and the photo gallery is a perspective strip (`useCoverflow.js`). Adapted from 21st.dev's [Optimized Tilt Card](https://21st.dev/@sh20raj/components/optimized-tilt-card) and [Perspective Gallery](https://21st.dev/@sarmaasis/components/perspective-gallery)
 - Responsive from small phones to large screens; keyboard accessible; respects "reduce motion" settings (no slider autoplay or movement)
 - Favicons for browser tabs, iPhone and Android home screens
 
@@ -187,7 +188,7 @@ The Analytics account also contains an unrelated property, `time-to-pack-crm` (f
 
 **Enquiries**: buttons are `https://wa.me/919150403608?text=…` links. The enquiry form only builds the message; the visitor sends it from WhatsApp. Nothing is stored anywhere.
 
-**Shared state**: `App.jsx` keeps the chosen season and trip, so "Book this" on a package and the season switch carry through to the enquiry form.
+**Shared state**: `App.jsx` keeps the chosen trip, so "Book this" on a package carries through to the enquiry form.
 
 **Scroll animations** (`src/useReveal.js`): items below the fold are hidden instantly when the page loads and fade up when scrolled to; items already on screen are never hidden; a scroll check reveals anything passed over during fast scrolling.
 
@@ -218,22 +219,24 @@ timetopack-react/
 └── src/
     ├── main.jsx            Browser entry point (attaches to the pre-rendered HTML)
     ├── entry-server.jsx    Renders the page to HTML at build time
-    ├── App.jsx             Page layout and order; shares season and trip between sections
+    ├── App.jsx             Page layout and order; shares the chosen trip between sections
     ├── data.js             ALL SITE CONTENT (contacts, slides, packages, services, rentals,
     │                       reviews, FAQ, photos, videos)
     ├── styles.css          All styles (brand colours and fonts at the top in :root)
     ├── analytics.js        Google Analytics and click tracking
     ├── useCarousel.js      Scroll helper for the gallery and video carousels
     ├── useReveal.js        Scroll-reveal animations
+    ├── useTilt.js          3D card tilt that follows the mouse
+    ├── useCoverflow.js     3D perspective for the photo gallery
     └── components/
         ├── Nav.jsx         Sticky header, links, WhatsApp button, mobile menu
         ├── Hero.jsx        Banner with keyword heading and photo slider
         ├── Strip.jsx       Highlights bar
         ├── Services.jsx    Our services, Rentals & activities, How it works
-        ├── Packages.jsx    Package cards, filter and season switch
+        ├── Packages.jsx    Package cards and filter
         ├── Experiences.jsx Activity photo tiles
         ├── Gallery.jsx     Trip photo carousel
-        ├── Videos.jsx      Instagram reels carousel
+        ├── Videos.jsx      Reels carousel and pop-up video player
         ├── Arrows.jsx      Previous/next buttons used by both carousels
         ├── Reviews.jsx     Google reviews with reviewer photos
         ├── Why.jsx         Reasons to book + Instagram banner
@@ -275,9 +278,8 @@ Each package looks like this:
 
 ```js
 { id: 'pb2', f: 'pondy', k: 'Pondicherry · Bike', t: '2 days / 1 night',
-  reg: null, peak: 3999,
-  inc: ['Room stay & breakfast', 'Bike for the trip', 'Mangrove boating'],
-  xp: 'Free photography & pub entry' }
+  price: null,
+  inc: ['Room stay & breakfast', 'Bike for the trip', 'Mangrove boating'] }
 ```
 
 | Field | Meaning |
@@ -286,13 +288,11 @@ Each package looks like this:
 | `f` | Filter group: `'pondy'` or `'tour'` |
 | `k` | Small label above the title |
 | `t` | Title (duration) |
-| `reg` | Regular-day price per person, or `null` to show "Ask for price" |
-| `peak` | Christmas & New Year price per person, or `null` |
+| `price` | Price per person, or `null` to show "Ask for price" |
 | `from` | `true` to show "from" before the price |
 | `inc` | What's included (bullet list) |
-| `xp` | Extra item shown only in the Christmas & New Year view |
 
-The text under the season switch is in `SEASON_NOTE`.
+The text above the package cards is in `PACKAGE_NOTE`.
 
 ### Services, rentals and activity prices
 
@@ -315,7 +315,10 @@ Edit `SERVICES`, `RENTALS` and `HOW_IT_WORKS`. Each rental card has:
 
 Banner slider photos should be **wide (landscape)**, about 1600–1800 px across; tall photos look blurry and cropped. Each slide's `pos` (e.g. `'center 60%'`) controls which part stays in view when cropped. For a `.webp` banner photo, also add an **800 px wide copy** named with `-800` (e.g. `newphoto.webp` + `newphoto-800.webp`); phones load that smaller file. The original JPGs are kept in `public/img/` as masters.
 
-Video cards link to Instagram. Use the reel's URL and a portrait (9:16) cover image.
+Video cards play in a pop-up on the site. In `VIDEOS`, use the reel's Instagram URL (ending in `/`) and a portrait (9:16) cover image; the post must be public. Options:
+
+- `video: 'video/pondy.mp4'`: play your own file (put it in `public/video/`, MP4, ideally under 10 MB) instead of Instagram's player.
+- `linkOnly: true`: open Instagram instead. Used for landscape reels, which Instagram's player covers with a white bar; adding `video` overrides it.
 
 ### Reviews, FAQ, highlights
 
@@ -365,7 +368,8 @@ Besides page views, scrolls and outbound clicks (GA "Enhanced measurement"), the
 | `whatsapp_click` | Any WhatsApp button (with the section, and the rental name for rental cards) |
 | `phone_click` | A phone number is tapped |
 | `book_package_click` | "Book this" on a package (with the package name) |
-| `generate_lead` | The enquiry form is sent (trip, season and group size only; never the visitor's name) |
+| `generate_lead` | The enquiry form is sent (trip and group size only; never the visitor's name) |
+| `video_play` | A trip video is opened in the pop-up player |
 | `instagram_click`, `maps_click` | Instagram or Google Maps links |
 
 In GA, mark `generate_lead` and `whatsapp_click` as **key events** (**Admin → Events**, star icon) so enquiries are counted as conversions. To change the ID, edit `GA_ID` in `src/analytics.js`.
@@ -443,8 +447,7 @@ If the site moves, update the full `https://timetopack.in` addresses in `index.h
 | When | What |
 |---|---|
 | After every trip | Ask happy customers for a Google review |
-| When prices change | `PACKAGES`, `SEASON_NOTE`, `RENTALS` and the "Under ₹2,999" highlight in `src/data.js`; the description in `index.html` if it mentions a price |
-| Before Christmas & New Year | Check peak prices and the season note |
+| When prices change | `PACKAGES`, `PACKAGE_NOTE`, `RENTALS` and the "Under ₹2,999" highlight in `src/data.js`; the description in `index.html` if it mentions a price |
 | When the review count changes | Update the three places listed under [Reviews](#reviews-faq-highlights) |
 | Monthly | Google Analytics (visitors, enquiry clicks) and Search Console (**Performance → Queries**) |
 | Every few months | Re-run [PageSpeed](https://pagespeed.web.dev/analysis?url=https%3A%2F%2Ftimetopack.in%2F&form_factor=mobile) and the [Rich Results Test](https://search.google.com/test/rich-results) |

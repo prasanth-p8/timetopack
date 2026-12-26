@@ -9,7 +9,7 @@ const tripLabel = (id) => {
   return p ? `${p.k}, ${p.t}` : 'Something else';
 };
 
-export default function Contact({ season, trip, setTrip }) {
+export default function Contact({ trip, setTrip }) {
   const [form, setForm] = useState({ name: '', group: '4', from: '', to: '' });
   const [result, setResult] = useState(null); // null | { error } | { url }
   const nameRef = useRef(null);
@@ -25,10 +25,9 @@ export default function Contact({ season, trip, setTrip }) {
       nameRef.current?.focus();
       return;
     }
-    const tripText = tripLabel(trip) + (season === 'peak' ? ' (Christmas & New Year)' : '');
-    const msg = `Hi Time To Pack! I'm ${name}. I'd like to book: ${tripText}. Group size: ${form.group.trim() || '?'}. Dates: ${form.from || 'flexible'} to ${form.to || 'flexible'}.`;
+    const msg = `Hi Time To Pack! I'm ${name}. I'd like to book: ${tripLabel(trip)}. Group size: ${form.group.trim() || '?'}. Dates: ${form.from || 'flexible'} to ${form.to || 'flexible'}.`;
     // Lead details only (never the visitor's name) go to analytics.
-    track('generate_lead', { trip: tripLabel(trip), season: season === 'peak' ? 'christmas_new_year' : 'regular', group_size: Number(form.group) || undefined });
+    track('generate_lead', { trip: tripLabel(trip), group_size: Number(form.group) || undefined });
     setResult({ url: `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}` });
   };
 

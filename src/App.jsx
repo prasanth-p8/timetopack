@@ -14,13 +14,14 @@ import Contact from './components/Contact.jsx';
 import Footer from './components/Footer.jsx';
 import { PACKAGES } from './data.js';
 import useReveal from './useReveal.js';
+import useTilt from './useTilt.js';
 
 export default function App() {
   // Shared between the package cards and the enquiry form:
-  // "Book this" pre-selects the trip, and the chosen season is added to the WhatsApp message.
-  const [season, setSeason] = useState('reg');
+  // "Book this" pre-selects the trip.
   const [trip, setTrip] = useState(PACKAGES[0].id);
   useReveal();
+  useTilt();
 
   // Links like yoursite.com/#packages: jump to the section once React has rendered it.
   useEffect(() => {
@@ -38,14 +39,14 @@ export default function App() {
         <Hero />
         <Strip />
         <Services />
-        <Packages season={season} setSeason={setSeason} onPick={setTrip} />
+        <Packages onPick={setTrip} />
         <Experiences />
         <Gallery />
         <Videos />
         <Reviews />
         <Why />
         <Faq />
-        <Contact season={season} trip={trip} setTrip={setTrip} />
+        <Contact trip={trip} setTrip={setTrip} />
       </main>
       <Footer />
     </>

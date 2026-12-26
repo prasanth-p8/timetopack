@@ -18,20 +18,17 @@ export const HERO_SLIDES = [
   { img: 'img/auroville.webp', alt: 'The golden Matrimandir dome at Auroville under a cloudy sky', cap: 'Auroville & Matrimandir', pos: 'center 55%' },
 ];
 
-// reg = regular-day price, peak = Christmas & New Year price. null = not published yet ("Ask for price").
+// price = price per person. null = not published yet ("Ask for price").
 export const PACKAGES = [
-  { id: 'pb2', f: 'pondy', k: 'Pondicherry · Bike', t: '2 days / 1 night', reg: null, peak: 3999, inc: ['Room stay & breakfast', 'Bike for the trip', 'Mangrove boating'], xp: 'Free photography & pub entry' },
-  { id: 'pb3', f: 'pondy', k: 'Pondicherry · Bike', t: '3 days / 2 nights', reg: null, peak: 4999, inc: ['Room stay & breakfast', 'Bike for the trip', 'Mangrove boating'], xp: 'Free photography & pub entry' },
-  { id: 'pc2', f: 'pondy', k: 'Pondicherry · Car', t: '2 days / 1 night', reg: null, peak: 5999, inc: ['Room stay & breakfast', 'Car for the group', 'Mangrove boating'], xp: 'Free photography & pub entry' },
-  { id: 'pc3', f: 'pondy', k: 'Pondicherry · Car', t: '3 days / 2 nights', reg: null, peak: 6999, inc: ['Room stay & breakfast', 'Car for the group', 'Mangrove boating'], xp: 'Free photography & pub entry' },
-  { id: 'and', f: 'tour', k: 'Andaman', t: '5 days / 4 nights', reg: 32999, peak: null, from: true, inc: ['Emerald beaches & island hops', 'Stays and transfers', 'No visa or passport needed'] },
-  { id: 'ker', f: 'tour', k: 'Kerala', t: 'Custom trip', reg: null, peak: null, inc: ['Backwaters & hill stations', 'Stays, transfers, activities', 'Built around your dates'] },
+  { id: 'pb2', f: 'pondy', k: 'Pondicherry · Bike', t: '2 days / 1 night', price: null, inc: ['Room stay & breakfast', 'Bike for the trip', 'Mangrove boating'] },
+  { id: 'pb3', f: 'pondy', k: 'Pondicherry · Bike', t: '3 days / 2 nights', price: null, inc: ['Room stay & breakfast', 'Bike for the trip', 'Mangrove boating'] },
+  { id: 'pc2', f: 'pondy', k: 'Pondicherry · Car', t: '2 days / 1 night', price: null, inc: ['Room stay & breakfast', 'Car for the group', 'Mangrove boating'] },
+  { id: 'pc3', f: 'pondy', k: 'Pondicherry · Car', t: '3 days / 2 nights', price: null, inc: ['Room stay & breakfast', 'Car for the group', 'Mangrove boating'] },
+  { id: 'and', f: 'tour', k: 'Andaman', t: '5 days / 4 nights', price: 32999, from: true, inc: ['Emerald beaches & island hops', 'Stays and transfers', 'No visa or passport needed'] },
+  { id: 'ker', f: 'tour', k: 'Kerala', t: 'Custom trip', price: null, inc: ['Backwaters & hill stations', 'Stays, transfers, activities', 'Built around your dates'] },
 ];
 
-export const SEASON_NOTE = {
-  reg: 'Regular-day Pondicherry trips start under ₹2,999 per person. Message us with your dates and group size for an exact quote.',
-  peak: 'Christmas & New Year is peak season: festival holidays push up hotel and travel costs, so these dates are priced higher than regular days. Book early, as slots fill fast.',
-};
+export const PACKAGE_NOTE = 'Regular-day Pondicherry trips start under ₹2,999 per person. Message us with your dates and group size for an exact quote.';
 
 // "Our services" section. icon: pondy | globe | plane | group (drawn in Services.jsx)
 export const SERVICES = [
@@ -53,7 +50,7 @@ export const SERVICES = [
   {
     icon: 'group', h: 'Group & celebration trips',
     p: 'Trips sized for your gang, with the extras that make them memorable.',
-    list: ['Friends, families & college groups', 'Educational trips', 'Christmas & New Year packages', 'Complimentary trip photography'],
+    list: ['Friends, families & college groups', 'Educational trips', 'Complimentary trip photography'],
   },
 ];
 
@@ -114,8 +111,12 @@ export const GALLERY = [
   { img: 'img/heritage.webp', alt: 'Traveller outside a yellow heritage building', cap: 'Heritage town photo walk' },
 ];
 
+// Tapping a video plays it in a pop-up on the site, using Instagram's player.
+// video: optional, your own file in public/video/, e.g. 'video/pondy.mp4'. It plays instead of Instagram's player.
+// linkOnly: opens Instagram instead. Needed for landscape reels, because Instagram's player covers them
+// with a white bar. Ignored once `video` is set.
 export const VIDEOS = [
-  { url: 'https://www.instagram.com/p/Dg1TKgfoISD/', img: 'img/v-pondy.webp', alt: 'Pondicherry by boat video cover', b: 'Pondicherry by boat', s: 'Sunset ride on the backwaters' },
+  { url: 'https://www.instagram.com/p/Dg1TKgfoISD/', img: 'img/v-pondy.webp', alt: 'Pondicherry by boat video cover', b: 'Pondicherry by boat', s: 'Sunset ride on the backwaters', linkOnly: true },
   { url: 'https://www.instagram.com/p/DgUwcU1SdrD/', img: 'img/v-mangrove.webp', alt: 'Mangrove boating video cover', b: 'Mangrove boating', s: 'A college group out on the mangroves' },
   { url: 'https://www.instagram.com/reel/DSAiOk1EiV5/', img: 'img/v-girls.webp', alt: 'Girls just wanna have fun video cover', b: 'Girls just wanna have fun', s: 'Beaches, cafés, shopping streets, night vibes' },
   { url: 'https://www.instagram.com/reel/DO5we72Evkk/', img: 'img/v-bus.webp', alt: 'Pure vibes on the road video cover', b: 'Pure vibes on the road', s: 'The party starts on the bus' },
@@ -143,14 +144,13 @@ export const WHY = [
   { b: 'Clear, all-in prices', p: 'Stay, breakfast, vehicle and boating are in the package price, so you know the cost before you go.' },
   { b: 'Local specialists', p: 'Pondicherry is home. We know the right beaches, timings and hidden spots.' },
   { b: 'Your pick of ride', p: 'Choose bikes for freedom or a car for comfort. Both packages come in 2-day and 3-day options.' },
-  { b: 'Extras that matter', p: 'Complimentary photography and pub entry on Pondicherry Christmas & New Year packages.' },
+  { b: 'Extras that matter', p: 'Complimentary trip photography, so nobody\'s left out of the picture.' },
   { b: 'Beyond Pondy', p: 'Kerala, Andaman and more, with flights and hotels handled by one team.' },
   { b: 'Talk to a real person', p: 'Plan everything over WhatsApp, quickly, in your language.' },
 ];
 
 export const FAQ = [
-  { q: "What's included in a Pondicherry package?", a: 'Breakfast, room stay, your vehicle (bike or car) and mangrove boating. Christmas & New Year packages also include complimentary photography and pub entry.', open: true },
-  { q: 'Why do Christmas & New Year trips cost more?', a: "Late December is Pondicherry's peak season. With festival holidays, hotels and vehicles are in high demand and cost more, so our Christmas & New Year packages are priced higher than regular days. Book early to lock in your dates." },
+  { q: "What's included in a Pondicherry package?", a: 'Breakfast, room stay, your vehicle (bike or car) and mangrove boating.', open: true },
   { q: 'Is there a minimum group size?', a: 'Yes. Pondicherry bike and car packages need at least 4 people.' },
   { q: 'Do you do trips outside Pondicherry?', a: 'Yes, both domestic and international. Kerala and Andaman are popular, and we can plan other destinations on request.' },
   { q: 'How do I book?', a: "Send us your dates, group size and package using the form below, or message us on WhatsApp. We'll confirm availability and the details." },

@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 
 // Elements that fade and rise into view as the visitor scrolls.
 const SELECTOR = [
-  '.band h2', '.band .intro', '.strip .wrap > div', '.svc article', '.steps li', '.sub-h', '.rent article', '.season', '.snote',
+  '.band h2', '.band .intro', '.strip .wrap > div', '.svc article', '.steps li', '.sub-h', '.rent article', '.snote',
   '.pk .tag', '.exp > div', '.vid', '.score', '.rv figure', '.gl', '.why > div', '.ig',
   '.faq details', '#contact .wrap > div', '#contact form',
 ].join(',');
